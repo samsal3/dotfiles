@@ -7,12 +7,7 @@ vim.o.expandtab = true
 vim.o.laststatus = 0
 vim.o.guicursor = ""
 vim.o.termguicolors = true
-
-vim.pack.add({
-        { src = "https://github.com/ibhagwan/fzf-lua" },
-        { src = "https://github.com/GustavoPrietoP/doom-themes.nvim" },
-        { src = "https://github.com/nvim-treesitter/nvim-treesitter" },
-})
+vim.o.cmdheight = 0
 
 vim.api.nvim_create_autocmd("FileType", {
         pattern = { "c", "cpp" },
@@ -26,13 +21,45 @@ vim.api.nvim_create_autocmd("FileType", {
         end,
 })
 
+vim.pack.add({
+        { src = "https://github.com/ibhagwan/fzf-lua" },
+        { src = "https://github.com/GustavoPrietoP/doom-themes.nvim" },
+        { src = "https://github.com/nvim-treesitter/nvim-treesitter" },
+        { src = "https://github.com/nvim-lualine/lualine.nvim" },
+})
+
+vim.g.gruvbox_contrast_dark = "hard"
+vim.cmd.colorscheme("doom-gruvbox")
+
 local ts_languages = { "c", "cpp", "lua", "gitcommit" }
-require("nvim-treesitter").install(ts_languages)
 
 local ts_filetypes = {}
 for _, lang in ipairs(ts_languages) do
         vim.list_extend(ts_filetypes, vim.treesitter.language.get_filetypes(lang))
 end
+
+require("nvim-treesitter").install(ts_languages)
+
+require("lualine").setup({
+        options = {
+                icons_enabled = false,
+                theme = "gruvbox",
+                component_separators = { left = '|', right = '|' }, 
+                section_separators = { left = '', right = '' },
+        }
+})
+
+vim.api.nvim_create_autocmd("CmdlineEnter", {
+        callback = function()
+                vim.o.cmdheight = 1
+        end,
+})
+
+vim.api.nvim_create_autocmd("CmdlineLeave", {
+        callback = function()
+                vim.o.cmdheight = 0
+        end,
+})
 
 vim.api.nvim_create_autocmd("FileType", {
     desc = "Start treesitter",
@@ -43,8 +70,6 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
-vim.g.gruvbox_contrast_dark = "hard"
-vim.cmd.colorscheme("doom-gruvbox")
 
 local fzf = require("fzf-lua")
 fzf.setup({
@@ -71,4 +96,3 @@ vim.keymap.set("n", "<leader>t", fzf.tags, { desc = "Project tags" })
 vim.keymap.set("n", "<leader>T", fzf.btags, { desc = "Tags in current buffer" })
 vim.keymap.set("n", "<leader>]", fzf.tags_grep_cword, { desc = "Tags matching word under cursor" })
 
-vim.keymap.set("n", "<leader>r", fzf.resume, { desc = "Resume last picker" })
