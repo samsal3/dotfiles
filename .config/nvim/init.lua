@@ -6,6 +6,7 @@ vim.o.shiftwidth = 8
 vim.o.expandtab = true
 vim.o.laststatus = 0
 vim.o.guicursor = ""
+vim.o.termguicolors = true
 
 vim.pack.add({
         { src = "https://github.com/ibhagwan/fzf-lua" },
@@ -23,6 +24,7 @@ vim.api.nvim_create_autocmd("FileType", {
                 end
         end,
 })
+
 
 vim.cmd.colorscheme("solarized8")
 
