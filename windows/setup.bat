@@ -23,8 +23,9 @@ call :link "%USERPROFILE%\.git_template" "%ROOT%\.git_template"
 rem --- Windows Terminal (Store install) ---
 set "WT=%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState"
 call :link "%WT%\settings.json" "%~dp0terminal\settings.json"
-rem The "verde" color scheme is loaded as a fragment.
+rem The "verde" and "solarized" color schemes are loaded as fragments.
 call :link "%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\dotfiles\verde.json" "%~dp0terminal\verde.json"
+call :link "%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\dotfiles\solarized.json" "%~dp0terminal\solarized.json"
 
 rem --- Vim: Windows Vim reads ~/vimfiles; Git for Windows' bundled Vim
 rem     (what git opens for commit messages) reads ~/.config/vim instead ---
