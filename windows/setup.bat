@@ -1,7 +1,7 @@
 @echo off
 setlocal
 
-rem Links this repo's configs into place for git, Windows Terminal and Vim.
+rem Links this repo's configs into place for git, Windows Terminal and Neovim.
 rem Anything already at a target (file, folder or old link) is DELETED and
 rem replaced by a symlink. Symlinks need Developer Mode or an admin prompt.
 
@@ -27,10 +27,8 @@ rem The "verde" and "solarized" color schemes are loaded as fragments.
 call :link "%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\dotfiles\verde.json" "%~dp0terminal\verde.json"
 call :link "%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\dotfiles\solarized.json" "%~dp0terminal\solarized.json"
 
-rem --- Vim: Windows Vim reads ~/vimfiles; Git for Windows' bundled Vim
-rem     (what git opens for commit messages) reads ~/.config/vim instead ---
-call :link "%USERPROFILE%\vimfiles"     "%ROOT%\.config\vim"
-call :link "%USERPROFILE%\.config\vim" "%ROOT%\.config\vim"
+rem --- Neovim: on Windows it reads %LOCALAPPDATA%\nvim ---
+call :link "%LOCALAPPDATA%\nvim" "%ROOT%\.config\nvim"
 
 echo Done.
 endlocal
