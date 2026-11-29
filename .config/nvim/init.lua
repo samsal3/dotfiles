@@ -10,7 +10,8 @@ vim.o.termguicolors = true
 
 vim.pack.add({
         { src = "https://github.com/ibhagwan/fzf-lua" },
-        { src = "https://github.com/lifepillar/vim-solarized8" },
+        { src = "https://github.com/GustavoPrietoP/doom-themes.nvim" },
+        { src = "https://github.com/nvim-treesitter/nvim-treesitter" },
 })
 
 vim.api.nvim_create_autocmd("FileType", {
@@ -25,8 +26,18 @@ vim.api.nvim_create_autocmd("FileType", {
         end,
 })
 
+require("nvim-treesitter").install({ "c", "cpp", "lua", "gitcommit" })
 
-vim.cmd.colorscheme("solarized8")
+vim.api.nvim_create_autocmd("FileType", {
+    desc = "Start treesitter",
+    group = vim.api.nvim_create_augroup("start_treesitter", { clear = true }),
+    pattern = filetypes,
+    callback = function(ev)
+        vim.treesitter.start(ev.buf)
+    end,
+})
+
+vim.cmd.colorscheme("doom-gruvbox")
 
 local fzf = require("fzf-lua")
 fzf.setup({
