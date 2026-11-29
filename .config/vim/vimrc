@@ -6,7 +6,12 @@ let maplocalleader = "//"
 syntax on
 
 set background=dark
-set t_Co=16
+if has('termguicolors') && !has('mac')
+	set termguicolors
+else
+	set t_Co=16
+endif
+
 color solarized8
 
 set tabstop=8
