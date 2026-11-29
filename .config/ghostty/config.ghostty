@@ -1,4 +1,4 @@
-theme = solarized
+theme = gruvbox
 
 font-family = "Cascadia Mono"
 font-size = 12

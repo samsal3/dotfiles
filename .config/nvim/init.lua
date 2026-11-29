@@ -26,17 +26,24 @@ vim.api.nvim_create_autocmd("FileType", {
         end,
 })
 
-require("nvim-treesitter").install({ "c", "cpp", "lua", "gitcommit" })
+local ts_languages = { "c", "cpp", "lua", "gitcommit" }
+require("nvim-treesitter").install(ts_languages)
+
+local ts_filetypes = {}
+for _, lang in ipairs(ts_languages) do
+        vim.list_extend(ts_filetypes, vim.treesitter.language.get_filetypes(lang))
+end
 
 vim.api.nvim_create_autocmd("FileType", {
     desc = "Start treesitter",
     group = vim.api.nvim_create_augroup("start_treesitter", { clear = true }),
-    pattern = filetypes,
+    pattern = ts_filetypes,
     callback = function(ev)
         vim.treesitter.start(ev.buf)
     end,
 })
 
+vim.g.gruvbox_contrast_dark = "hard"
 vim.cmd.colorscheme("doom-gruvbox")
 
 local fzf = require("fzf-lua")

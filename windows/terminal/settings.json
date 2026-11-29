@@ -14,7 +14,7 @@
     {
         "defaults":
         {
-            "colorScheme": "solarized",
+            "colorScheme": "gruvbox",
             "font":
             {
                 "size": 9

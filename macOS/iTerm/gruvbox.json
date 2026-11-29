@@ -1,0 +1,10 @@
+{
+  "Profiles" : [
+    {
+      "Use Separate Colors for Light and Dark Mode" : false,
+      "Rewritable" : true,
+      "Name" : "gruvbox",
+      "Guid" : "03c622ab-0797-41d0-ab81-4bb8b7dd148c"
+    }
+  ]
+}

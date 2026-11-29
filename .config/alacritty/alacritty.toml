@@ -1,5 +1,5 @@
-[colors.primary]
-background = "#041818"
+[general]
+import = ["themes/gruvbox.toml"]
 
 [window]
 decorations = "Full"
