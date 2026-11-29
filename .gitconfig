@@ -12,4 +12,4 @@
 
 [core]
 	ignorecase = false
-	editor = vim
+	editor = nvim

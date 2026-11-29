@@ -8,45 +8,9 @@ vim.o.laststatus = 0
 vim.o.guicursor = ""
 
 vim.pack.add({
-	{ src = "https://github.com/ellisonleao/gruvbox.nvim" },
         { src = "https://github.com/ibhagwan/fzf-lua" },
-	{ src = "https://github.com/nvim-treesitter/nvim-treesitter" },
+        { src = "https://github.com/lifepillar/vim-solarized8" },
 })
-
-require("gruvbox").setup({
-        undercurl = true,
-        underline = true,
-        bold = true,
-        italic = {
-                strings = false,
-                emphasis = false,
-                comments = false,
-                operators = false,
-                folds = false,
-        },
-        strikethrough = true,
-        invert_selection = false,
-        invert_signs = false,
-        invert_tabline = false,
-        inverse = true, 
-        contrast = "hard", 
-        palette_overrides = {},
-        overrides = {},
-        dim_inactive = false,
-        transparent_mode = false,
-})
-vim.cmd("colorscheme gruvbox")
-
--- require("nvim-treesitter").install({
---         "c",
---         "cpp",
---         "lua"
--- })
--- vim.api.nvim_create_autocmd("FileType", {
---         callback = function(args)
---                 pcall(vim.treesitter.start, args.buf)
---         end,
--- })
 
 vim.api.nvim_create_autocmd("FileType", {
         pattern = { "c", "cpp" },
@@ -59,6 +23,8 @@ vim.api.nvim_create_autocmd("FileType", {
                 end
         end,
 })
+
+vim.cmd.colorscheme("solarized8")
 
 local fzf = require("fzf-lua")
 fzf.setup({

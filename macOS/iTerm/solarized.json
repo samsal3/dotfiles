@@ -1,0 +1,10 @@
+{
+  "Profiles" : [
+    {
+      "Use Separate Colors for Light and Dark Mode" : false,
+      "Name" : "solarized",
+      "Rewritable" : true,
+      "Guid" : "5d1f0c6e-3b0a-4c8e-9f3a-2a7b6c1d9e01"
+    }
+  ]
+}

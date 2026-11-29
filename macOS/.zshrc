@@ -1,6 +1,10 @@
 bindkey -v
+
 PROMPT="%1d $ "
 alias ls="ls -laG"
+
+export LANG="en_US.UTF-8"
+export LC_ALL="en_US.UTF-8"
 
 export VULKAN_VERSION="1.4.363.1"
 export VULKAN_SDK="$HOME/opt/VulkanSDK/$VULKAN_VERSION/macOS"
