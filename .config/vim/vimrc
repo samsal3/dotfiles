@@ -12,7 +12,7 @@ else
 	set t_Co=16
 endif
 
-color solarized8
+color verde
 
 set tabstop=8
 set softtabstop=8
