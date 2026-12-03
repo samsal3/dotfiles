@@ -1,8 +1,5 @@
 set nocompatible
 
-let mapleader = "/"
-let maplocalleader = "//"
-
 syntax on
 
 set background=dark
@@ -36,16 +33,4 @@ set tags=tags;$HOME
 
 autocmd FileType make set noexpandtab
 
-set makeprg=cmake\ --build\ build
-
 autocmd QuickFixCmdPost [^l]* cwindow
-
-let g:fzf_layout = { 'down':  '40%'}
-
-nnoremap <silent> <C-p> :Files<CR>
-nnoremap <silent> <Leader>b :Buffers<CR>
-nnoremap <silent> <Leader>f :Rg<CR>
-nnoremap <silent> <Leader>/ :BLines<CR>
-nnoremap <silent> <Leader>h :History<CR>
-nnoremap <silent> <Leader>m :Marks<CR>
-nnoremap <silent> <Leader>g :Commits<CR>

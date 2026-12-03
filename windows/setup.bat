@@ -1,9 +1,6 @@
 @echo off
 setlocal
 
-rem Links this repo's configs into place for git, Windows Terminal and Neovim.
-rem Anything already at a target (file, folder or old link) is DELETED and
-rem replaced by a symlink. Symlinks need Developer Mode or an admin prompt.
 
 rem Repo root (parent of this script's folder), as a clean absolute path.
 for %%I in ("%~dp0..") do set "ROOT=%%~fI"
@@ -23,13 +20,14 @@ call :link "%USERPROFILE%\.git_template" "%ROOT%\.git_template"
 rem --- Windows Terminal (Store install) ---
 set "WT=%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState"
 call :link "%WT%\settings.json" "%~dp0terminal\settings.json"
+
 rem The "verde", "solarized" and "gruvbox" color schemes are loaded as fragments.
 call :link "%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\dotfiles\verde.json" "%~dp0terminal\verde.json"
-call :link "%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\dotfiles\solarized.json" "%~dp0terminal\solarized.json"
-call :link "%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\dotfiles\gruvbox.json" "%~dp0terminal\gruvbox.json"
+rem call :link "%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\dotfiles\solarized.json" "%~dp0terminal\solarized.json"
+rem call :link "%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\dotfiles\gruvbox.json" "%~dp0terminal\gruvbox.json"
 
-rem --- Neovim: on Windows it reads %LOCALAPPDATA%\nvim ---
-call :link "%LOCALAPPDATA%\nvim" "%ROOT%\.config\nvim"
+rem --- Vim: on Windows it reads %USERPROFILE%\vimfiles (vimrc + pack\) ---
+call :link "%USERPROFILE%\vimfiles" "%ROOT%\.config\vim"
 
 echo Done.
 endlocal
