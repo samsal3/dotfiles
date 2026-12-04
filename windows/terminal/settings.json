@@ -14,7 +14,9 @@
     {
         "defaults":
         {
-            "colorScheme": "gruvbox",
+            "bellStyle": "none",
+            "colorScheme": "verde",
+            "cursorShape": "filledBox",
             "font":
             {
                 "size": 9
