@@ -28,6 +28,11 @@ rem call :link "%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\dotfiles\gru
 
 rem --- Vim: on Windows it reads %USERPROFILE%\vimfiles (vimrc + pack\) ---
 call :link "%USERPROFILE%\vimfiles" "%ROOT%\.config\vim"
+rem Git's bundled vim (used for commit messages) is an MSYS build that reads ~/.vim instead.
+call :link "%USERPROFILE%\.vim" "%ROOT%\.config\vim"
+
+rem --- tmux / psmux: psmux reads %USERPROFILE%\.tmux.conf ---
+call :link "%USERPROFILE%\.tmux.conf" "%ROOT%\.config\tmux\tmux.conf"
 
 echo Done.
 endlocal
